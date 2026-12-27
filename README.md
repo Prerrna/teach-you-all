@@ -1,41 +1,40 @@
-# 🚀 MentR2B – AI Career Mentor & Mock Interview Platform  
+# 🚀 Teach You All – AI Career Mentor & Mock Interview Platform
 
 <p align="center">
-  <img src="https://mentr2b.vercel.app/_next/image?url=%2Flogo1.png&w=640&q=75" />
+  <img src="./public/logo1.png" alt="Teach You All" width="380" />
 </p>
 
 <p align="center">
   <a href="https://mentr2b.vercel.app/"><img src="https://img.shields.io/badge/🌐 Live Demo-Visit-blue?style=for-the-badge"></a>
-  <img src="https://img.shields.io/github/stars/your-username/mentr2b?style=for-the-badge&color=yellow">
-  <img src="https://img.shields.io/github/forks/your-username/mentr2b?style=for-the-badge&color=green">
-  <img src="https://img.shields.io/github/license/your-username/mentr2b?style=for-the-badge&color=orange">
+  <img src="https://img.shields.io/github/stars/Prerrna/teach-you-all?style=for-the-badge&color=yellow">
+  <img src="https://img.shields.io/github/forks/Prerrna/teach-you-all?style=for-the-badge&color=green">
+  <img src="https://img.shields.io/github/license/Prerrna/teach-you-all?style=for-the-badge&color=orange">
 </p>
 
 ---
 
-## 🧠 About the Project  
+## 🧠 About the Project
 
-✨ **MentR2B** is an AI-powered platform that simulates real interview experiences.  
+✨ **Teach You All** is an AI-powered platform that simulates real interview experiences.
 It helps users prepare smarter with **AI-generated questions, instant feedback, and performance tracking**.
 
 > 💡 Built to bridge the gap between **learning and real-world interviews**
 
 ---
 
+## 🔥 Features
 
-## 🔥 Features  
-
-- 🤖 AI-generated interview questions  
-- 🎯 Personalized experience based on skills  
-- 📊 Real-time evaluation & scoring  
-- 📈 Dashboard with analytics  
-- 🔐 Secure authentication (Clerk)  
-- 📄 Downloadable PDF reports  
-- 🌐 Industry insights  
+- 🤖 AI-generated interview questions
+- 🎯 Personalized experience based on skills
+- 📊 Real-time evaluation & scoring
+- 📈 Dashboard with analytics
+- 🔐 Secure authentication (Clerk)
+- 📄 Downloadable PDF reports
+- 🌐 Industry insights
 
 ---
 
-## 🏗️ Tech Stack  
+## 🏗️ Tech Stack
 
 <p align="center">
 
@@ -45,7 +44,7 @@ It helps users prepare smarter with **AI-generated questions, instant feedback, 
 
 ---
 
-## ⚙️ Workflow  
+## ⚙️ Workflow
 
 ```mermaid
 graph TD
@@ -59,32 +58,33 @@ F --> G[PDF Report]
 
 ---
 
-## 📂 Project Structure  
+## 📂 Project Structure
 
 ```
-MentR2B/
+teach-you-all/
 ├── app/               # Next.js app router
-├── components/       # UI components
-├── actions/          # Backend logic
-├── lib/              # Utilities
-├── prisma/           # Database schema
-├── public/           # Static assets
-└── styles/           # Styling
+├── components/        # UI components
+├── actions/           # Backend logic
+├── lib/               # Utilities
+├── prisma/            # Database schema
+├── public/            # Static assets
+└── styles/            # Styling
 ```
-## 🚀 Getting Started  
 
-### 1️⃣ Clone the Repository  
+## 🚀 Getting Started
+
+### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/your-username/mentr2b.git
-cd mentr2b
+git clone https://github.com/Prerrna/teach-you-all.git
+cd teach-you-all
 ```
 
-### 2️⃣ Install Dependencies  
+### 2️⃣ Install Dependencies
 ```bash
 npm install
 ```
 
-### 3️⃣ Setup Environment Variables  
+### 3️⃣ Setup Environment Variables
 
 Create a `.env` file in the root directory and add:
 
@@ -95,40 +95,40 @@ CLERK_SECRET_KEY=
 GEMINI_API_KEY=
 ```
 
-### 4️⃣ Run the Project Locally  
+### 4️⃣ Run the Project Locally
 ```bash
 npm run dev
 ```
 
 ---
 
-## 📊 Key Highlights  
+## 📊 Key Highlights
 
-- ✨ AI-powered personalized learning  
-- ⚡ Fast & scalable architecture  
-- 📈 Real-time analytics  
-- 🌍 Accessible anytime, anywhere  
-
----
-
-## ⚠️ Limitations  
-
-- ⚠️ AI responses may vary  
-- 🌐 Requires internet connection  
-- 🤖 No real human interaction  
+- ✨ AI-powered personalized learning
+- ⚡ Fast & scalable architecture
+- 📈 Real-time analytics
+- 🌍 Accessible anytime, anywhere
 
 ---
 
-## 🔮 Future Scope  
+## ⚠️ Limitations
 
-- 🎤 Voice-based interview system  
-- 🎥 Video interview analysis  
-- 📄 Resume evaluation feature  
-- 📱 Mobile application  
+- ⚠️ AI responses may vary
+- 🌐 Requires internet connection
+- 🤖 No real human interaction
 
 ---
 
-## 🤝 Contributing  
+## 🔮 Future Scope
+
+- 🎤 Voice-based interview system
+- 🎥 Video interview analysis
+- 📄 Resume evaluation feature
+- 📱 Mobile application
+
+---
+
+## 🤝 Contributing
 
 We welcome contributions! Follow these steps:
 

@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { format, parse } from "date-fns";
+import { format, isValid, parse } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,11 +25,12 @@ import { entrySchema } from "@/lib/schema";
 const formatDisplayDate = (dateString) => {
   if (!dateString) return "";
   const date = parse(dateString, "yyyy-MM", new Date());
-  return format(date, "MMM yyyy");
+  return isValid(date) ? format(date, "MMM yyyy") : dateString;
 };
 
 export function EntryForm({ type, entries, onChange }) {
   const [isAdding, setIsAdding] = useState(false);
+  const currentCheckboxId = useId();
 
   const {
     register,
@@ -157,7 +158,6 @@ export function EntryForm({ type, entries, onChange }) {
                 <Input
                   placeholder="Title/Position"
                   {...register("title")}
-                  error={errors.title}
                 />
                 {errors.title && (
                   <p className="text-sm text-red-500">{errors.title.message}</p>
@@ -167,7 +167,6 @@ export function EntryForm({ type, entries, onChange }) {
                 <Input
                   placeholder="Organization/Company"
                   {...register("organization")}
-                  error={errors.organization}
                 />
                 {errors.organization && (
                   <p className="text-sm text-red-500">
@@ -180,7 +179,6 @@ export function EntryForm({ type, entries, onChange }) {
               <Input
                 placeholder="Website (optional)"
                 {...register("website")}
-                error={errors.website}
               />
               {errors.website && (
                 <p className="text-sm text-red-500">{errors.website.message}</p>
@@ -191,7 +189,6 @@ export function EntryForm({ type, entries, onChange }) {
                 <Input
                   type="month"
                   {...register("startDate")}
-                  error={errors.startDate}
                 />
                 {errors.startDate && (
                   <p className="text-sm text-red-500">
@@ -204,7 +201,6 @@ export function EntryForm({ type, entries, onChange }) {
                   type="month"
                   {...register("endDate")}
                   disabled={current}
-                  error={errors.endDate}
                 />
                 {errors.endDate && (
                   <p className="text-sm text-red-500">
@@ -217,7 +213,7 @@ export function EntryForm({ type, entries, onChange }) {
             <div className="flex items-center space-x-2">
               <input
                 type="checkbox"
-                id="current"
+                id={currentCheckboxId}
                 {...register("current")}
                 onChange={(e) => {
                   setValue("current", e.target.checked);
@@ -226,7 +222,7 @@ export function EntryForm({ type, entries, onChange }) {
                   }
                 }}
               />
-              <label htmlFor="current">Current {type}</label>
+              <label htmlFor={currentCheckboxId}>Current {type}</label>
             </div>
 
             <div className="space-y-2">
@@ -234,7 +230,6 @@ export function EntryForm({ type, entries, onChange }) {
                 placeholder={`Description of your ${type.toLowerCase()}`}
                 className="h-32"
                 {...register("description")}
-                error={errors.description}
               />
               {errors.description && (
                 <p className="text-sm text-red-500">

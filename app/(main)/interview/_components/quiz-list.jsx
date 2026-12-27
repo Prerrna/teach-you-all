@@ -54,7 +54,7 @@ export default function QuizList({ assessments }) {
                     Quiz {assessments.length - i}
                   </CardTitle>
                   <CardDescription className="flex justify-between w-full text-white">
-                    <div>Score: {assessment.quizScore.toFixed(1)}%</div>
+                    <div>Score: {Number(assessment.quizScore ?? 0).toFixed(1)}%</div>
                     <div>
                       {format(
                         new Date(assessment.createdAt),
@@ -79,7 +79,7 @@ export default function QuizList({ assessments }) {
       <Dialog open={!!selectedQuiz} onOpenChange={() => setSelectedQuiz(null)} >
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-black">
           <DialogHeader>
-            <DialogTitle></DialogTitle>
+            <DialogTitle className="sr-only">Quiz Result</DialogTitle>
           </DialogHeader>
           <QuizResult
             result={selectedQuiz}

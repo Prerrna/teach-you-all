@@ -15,10 +15,10 @@ const Navbar = async () => {
         <Link href="/">
           <Image
             src="/logo1.png"
-            alt="Mentr2B"
+            alt="Teach You All"
             width={300}
-            height={60}
-            className="h-[72px] py-1 w-auto object-contain"
+            height={72}
+            className="h-12 py-1 w-auto object-contain"
           />
         </Link>
         <div className="flex items-center space-x-2 md:space-x-4 ">

@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "MentR2B",
-  description: "Ai Career  Mentor/Coach ",
+  title: "Teach You All",
+  description: "AI Career Mentor & Coach",
   icons: {
     icon: "/logo1.png",
   },

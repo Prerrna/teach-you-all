@@ -38,7 +38,7 @@ const HeroSection = () => {
               your next big move.
             </h1>
             <p className="mx-auto max-w-[600px] text-white md:text-xl">
-              MentR2B combines AI resumes, mock interviews, Quiz, cover letters, and industry insights to prepare you for every opportunity.
+              Teach You All combines AI resumes, mock interviews, quizzes, cover letters, and industry insights to prepare you for every opportunity.
             </p>
         </div>
         <div className="space-x-5">
@@ -49,7 +49,7 @@ const HeroSection = () => {
                 </Button>
             </Link>
           </SignedIn>
-            <Link href="/">
+            <Link href="#features">
             <Button size="lg" className="px-8 cursor-pointer" variant="outline">
                 Demo 
             </Button>
@@ -61,8 +61,8 @@ const HeroSection = () => {
                 src="/banner02.png"
                 width={920}
                 height={550}
-                alt="Banner MentR2B"
-                className="rounded-lg shadow-2xl bordedr mx-auto "
+                alt="Banner Teach You All"
+                className="rounded-lg shadow-2xl border mx-auto "
                 priority
                 />
             </div>

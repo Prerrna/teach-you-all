@@ -1,5 +1,4 @@
 import { howItWorks } from '@/data/howItWork'
-import { Item } from '@radix-ui/react-accordion'
 import React from 'react'
 
 export const Working = () => {
@@ -11,14 +10,14 @@ export const Working = () => {
                 <p className='text-shadow-white'>Four simple steps to accelerate your career growth</p>
             </div>
             <div className='grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto'>
-                {howItWorks.map((Item,index)=>{
+                {howItWorks.map((item,index)=>{
                     return(
                         <div key={index} className='flex flex-col items-center text-center space-y-4 text-white bg-white/10 rounded-2xl p-4'>
                         <div className='w-16 h-16 rounded-full flex items-center justify-center '>
-                            {Item.icon}
+                            {item.icon}
                             </div>
-                            <h3 className='font-semibold text-xl'>{Item.title}</h3>
-                            <p>{Item.description}</p>
+                            <h3 className='font-semibold text-xl'>{item.title}</h3>
+                            <p>{item.description}</p>
                             </div>
                     );
                 })}

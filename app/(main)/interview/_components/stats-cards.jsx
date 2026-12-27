@@ -8,7 +8,7 @@ export default function StatsCards({ assessments }) {
   const getAverageScore = () => {
     if (!assessments?.length) return 0;
     const total = assessments.reduce(
-      (sum, assessment) => sum + assessment.quizScore,
+      (sum, assessment) => sum + Number(assessment.quizScore ?? 0),
       0
     );
     return (total / assessments.length).toFixed(1);
@@ -72,7 +72,10 @@ export default function StatsCards({ assessments }) {
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">
-            {getLatestAssessment()?.quizScore.toFixed(1) || 0}%
+            {getLatestAssessment()
+              ? Number(getLatestAssessment().quizScore ?? 0).toFixed(1)
+              : 0}
+            %
           </div>
           <p className="text-xs text-muted-foreground">Most recent quiz</p>
         </CardContent>

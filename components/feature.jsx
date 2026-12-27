@@ -6,9 +6,9 @@ import { BrainCircuit, Briefcase, ChartAreaIcon, ChartGantt, ChartLine, Newspape
 
 export default function WobbleCardDemo() {
   return (
-    <section className="w-full py-12 md:py-24 lg:py-32 ">
+    <section id="features" className="w-full py-12 md:py-24 lg:py-32 ">
         <div className="container mx-auto px-4 md:px-6">
-        <h1 className="text-white font-extrabold text-center text-3xl tracking-tighter mb-12 ">PowerFul Features for Your career Growth</h1>
+        <h1 className="text-white font-extrabold text-center text-3xl tracking-tighter mb-12 ">Powerful Features for Your Career Growth</h1>
     <div className="max-w-7xl mx-auto w-full flex flex-col gap-4 ">
 
      
@@ -16,8 +16,8 @@ export default function WobbleCardDemo() {
         <WobbleCard containerClassName=" min-h-[200px] w-[50%] md:w-[60%] border" >
           <div className="pt-3 text-white text-center flex flex-col items-center">
             <BrainCircuit className="w-10 h-10 mb-4 text-white"/>
-            <h2 className="text-xl font-semibold">AI-Powered career gudiance</h2>
-            <p className="mt-2 text-neutral-300">Get personalized career advice and insights Powered by advance AI technology</p>
+            <h2 className="text-xl font-semibold">AI-Powered Career Guidance</h2>
+            <p className="mt-2 text-neutral-300">Get personalized career advice and insights powered by advanced AI technology.</p>
           </div>
         </WobbleCard>
 
@@ -25,7 +25,7 @@ export default function WobbleCardDemo() {
           <div className="pt-3 text-white text-center flex flex-col items-center">
             <Briefcase className="w-10 h-10 mb-4 text-white"/>
             <h2 className="text-xl font-semibold">Interview Preparation</h2>
-            <p className="mt-2 text-neutral-300 ">Practice with role specific questions and get instant feedback to improve your performance  </p>
+            <p className="mt-2 text-neutral-300 ">Practice with role-specific questions and get instant feedback to improve your performance.</p>
           </div>
         </WobbleCard>
       </div> 
@@ -34,14 +34,14 @@ export default function WobbleCardDemo() {
           <div className="pt-3 text-white text-center flex flex-col items-center">
             <ChartLine className="w-10 h-10 mb-4 text-white"/>
             <h2 className="text-xl font-semibold">Industry Insights</h2>
-            <p className="mt-2 text-neutral-300">Stay ahead with real-time industry trends, salary data, and narket analysis.</p>
+            <p className="mt-2 text-neutral-300">Stay ahead with real-time industry trends, salary data, and market analysis.</p>
           </div>
         </WobbleCard>
         <WobbleCard containerClassName=" min-h-[200px] w-[50%] md:w-[60%] border">
           <div className="pt-3 text-white text-center flex flex-col items-center">
             <Newspaper className="w-10 h-10 mb-4 text-white"/> 
             <h2 className="text-xl font-semibold">Smart Creation</h2>
-            <p className="mt-2 text-neutral-300">Generate ATS-optimizedre resumes and AI assistance and AI cover letter customized to your company and role.</p>
+            <p className="mt-2 text-neutral-300">Generate ATS-optimized resumes and AI cover letters customized to your company and role.</p>
           </div>
         </WobbleCard>
       </div>

@@ -24,21 +24,29 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import z from "zod";
+import { z } from "zod";
 
-const interviewFormSchema = z.object({
-  industry: z.string().min(1, "Industry is required"),
-  experience: z.coerce
-    .number({ invalid_type_error: "Experience must be a number" })
-    .min(0, "Experience cannot be negative"),
-  skills: z
-    .string()
-    .min(1, "Skills are required")
-    .transform((val) => val.split(",").map((s) => s.trim())),
-  numQuestions: z.coerce
-    .number({ invalid_type_error: "Number of questions must be a number" })
-    .min(1, "Must have at least 1 question"),
-});
+const interviewFormSchema = z
+  .object({
+    type: z.enum(["technical", "behavioral"]),
+    industry: z.string().min(1, "Industry is required"),
+    experience: z.coerce
+      .number({ error: "Experience must be a number" })
+      .min(0, "Experience cannot be negative"),
+    skills: z.string().optional(),
+    numQuestions: z.coerce
+      .number({ error: "Number of questions must be a number" })
+      .min(1, "Must have at least 1 question"),
+  })
+  .superRefine((data, ctx) => {
+    if (data.type === "technical" && !data.skills?.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Skills are required for technical quizzes",
+        path: ["skills"],
+      });
+    }
+  });
 export default function QuizWithForm() {
   const [formOpen, setFormOpen] = useState(false);
   const [formData, setFormData] = useState({
@@ -82,29 +90,44 @@ export default function QuizWithForm() {
   };
 
   const handleSubmitForm = async () => {
+    const parsed = interviewFormSchema.safeParse(formData);
+    if (!parsed.success) {
+      const fieldErrors = {};
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0];
+        if (key && !fieldErrors[key]) {
+          fieldErrors[key] = issue.message;
+        }
+      }
+      setErrors(fieldErrors);
+      toast.error(parsed.error.issues[0]?.message || "Please fill all fields");
+      return;
+    }
+
     try {
-  // Validate raw inputs
-
-  interviewFormSchema.parse(formData);
-
-
-  const payload = {
-    ...formData,
-    skills: formData.skills.split(",").map((s) => s.trim()), // only transform skills
-  };
+      const payload = {
+        ...parsed.data,
+        skills: (parsed.data.skills || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      };
       const res = await fetch("/api/interviewForm", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error("Failed to submit form");
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || "Failed to submit form");
+      }
 
       toast.success("Form submitted! Generating quiz...");
       setFormOpen(false);
       await generateQuizFn(payload);
     } catch (err) {
       console.error(err);
-      toast.error( "Fill all Field");
+      toast.error(err.message || "Failed to start quiz");
     }
   };
 
@@ -212,6 +235,9 @@ export default function QuizWithForm() {
                 placeholder="e.g. React, Next.js, TypeScript"
                 className="w-full rounded-xl mt-2"
               />
+              {errors.skills && (
+                <p className="text-red-500 text-sm mt-1">{errors.skills}</p>
+              )}
             </div>
           )}
           <div>
@@ -324,7 +350,7 @@ export default function QuizWithForm() {
       </CardHeader>
       <CardContent>
         <p className="text-muted-foreground">
-          This quiz contains 10 questions specific to your industry and skills.
+          This quiz generates questions specific to your industry and skills.
           Take your time and choose the best answer for each question.
         </p>
       </CardContent>

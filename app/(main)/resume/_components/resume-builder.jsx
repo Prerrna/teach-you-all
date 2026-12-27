@@ -27,7 +27,7 @@ import { entriesToMarkdown } from "@/lib/helper";
 
 export default function ResumeBuilder({ initialContent }) {
   const [activeTab, setActiveTab] = useState("edit");
-  const [previewContent, setPreviewContent] = useState(initialContent);
+  const [previewContent, setPreviewContent] = useState(initialContent || "");
   const { user } = useUser();
   const [resumeMode, setResumeMode] = useState("preview");
 
@@ -67,9 +67,10 @@ export default function ResumeBuilder({ initialContent }) {
   useEffect(() => {
     if (activeTab === "edit") {
       const newContent = getCombinedContent();
-      setPreviewContent(newContent ? newContent : initialContent);
+      setPreviewContent(newContent || initialContent || "");
     }
-  }, [formValues, activeTab]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formValues, activeTab, initialContent]);
 
   // Handle save result
   useEffect(() => {
@@ -82,17 +83,17 @@ export default function ResumeBuilder({ initialContent }) {
   }, [saveResult, saveError, isSaving]);
 
   const getContactMarkdown = () => {
-    const { contactInfo } = formValues;
+    const contactInfo = formValues.contactInfo || {};
     const parts = [];
     if (contactInfo.email) parts.push(` ${contactInfo.email}`);
     if (contactInfo.mobile) parts.push(` ${contactInfo.mobile}`);
     if (contactInfo.linkedin)
       parts.push(` [LinkedIn](${contactInfo.linkedin})`);
-    if (contactInfo.twitter) parts.push(` [Twitter](${contactInfo.twitter})`);
+    if (contactInfo.twitter) parts.push(` [GitHub](${contactInfo.twitter})`);
 
+    const fullName = user?.fullName || "";
     return parts.length > 0
-      ? `# <div align="center">${user.fullName}</div>
-        \n\n<div align="center">\n\n${parts.join(" | ")}\n\n</div>`
+      ? `# <div align="center">${fullName}</div>\n\n<div align="center">\n\n${parts.join(" | ")}\n\n</div>`
       : "";
   };
 
@@ -137,15 +138,18 @@ export default function ResumeBuilder({ initialContent }) {
   }
 };
 
-  const onSubmit = async (data) => {
+  const onSubmit = async () => {
     try {
-      const formattedContent = previewContent
-        .replace(/\n/g, "\n") // Normalize newlines
-        .replace(/\n\s*\n/g, "\n\n") // Normalize multiple newlines to double newlines
+      const formattedContent = (previewContent || "")
+        .replace(/\n\s*\n/g, "\n\n")
         .trim();
 
-      console.log(previewContent, formattedContent);
-      await saveResumeFn(previewContent);
+      if (!formattedContent) {
+        toast.error("Please add resume content before saving");
+        return;
+      }
+
+      await saveResumeFn(formattedContent);
     } catch (error) {
       console.error("Save error:", error);
     }
@@ -209,7 +213,6 @@ export default function ResumeBuilder({ initialContent }) {
                     {...register("contactInfo.email")}
                     type="email"
                     placeholder="your@email.com"
-                    error={errors.contactInfo?.email}
                   />
                   {errors.contactInfo?.email && (
                     <p className="text-sm text-red-500">
@@ -272,8 +275,6 @@ export default function ResumeBuilder({ initialContent }) {
                     {...field}
                     className="h-32  text-white"
                     placeholder="Write a compelling professional summary..."
-                    error={errors.summary}
-               
                   />
                 )}
               />
@@ -293,7 +294,6 @@ export default function ResumeBuilder({ initialContent }) {
                     {...field}
                     className="h-32 text-white"
                     placeholder="List your key skills..."
-                    error={errors.skills}
                   />
                 )}
               />
@@ -404,7 +404,7 @@ export default function ResumeBuilder({ initialContent }) {
           <div className="border rounded-lg">
             <MDEditor
               value={previewContent}
-              onChange={setPreviewContent}
+              onChange={(val) => setPreviewContent(val || "")}
               height={800}
               preview={resumeMode}
             />

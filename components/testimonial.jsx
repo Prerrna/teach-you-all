@@ -18,7 +18,7 @@ export const Testimonial = () => {
                                 <CardContent className="pt-6">
                                     <div className='flex flex-col space-y-4'>
                                         <div className='flex items-center space-x-4'>
-                                            <div>
+                                            <div className='shrink-0'>
                                                 <Image
                                                 width={40}
                                                 height={40}
@@ -34,14 +34,8 @@ export const Testimonial = () => {
                                             </div>
                                         </div>
                                         <blockquote>
-                                            <p className='text-muted-foreground italic relative'>
-                                                <span className='text-3xl text-primary absolute -top-4 -left-2'>
-                                                    &quot;
-                                                </span>
-                                                {testimonial.quote}
-                                                <span className='text-3xl text-primary absolute -bottom-4'>
-                                                    &quot;
-                                                </span>
+                                            <p className='text-muted-foreground italic'>
+                                                &ldquo;{testimonial.quote}&rdquo;
                                             </p>
                                         </blockquote>
                                     </div>

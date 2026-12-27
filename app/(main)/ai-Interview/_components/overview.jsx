@@ -34,7 +34,7 @@ export default function Overview({ mockAssessments }) {
   const averageScore = () => {
     if (!mockAssessments?.length) return 0;
     const total = mockAssessments.reduce(
-      (sum, assessment) => sum + assessment.interviewscore,
+      (sum, assessment) => sum + Number(assessment.interviewscore ?? 0),
       0
     );
     return (total / mockAssessments.length).toFixed(1);
@@ -43,7 +43,7 @@ export default function Overview({ mockAssessments }) {
   const totalQuestions = () => {
     if (!mockAssessments?.length) return 0;
     return mockAssessments.reduce(
-      (sum, assessment) => sum + assessment.questions.length,
+      (sum, assessment) => sum + (assessment.questions?.length ?? 0),
       0
     );
   };
@@ -51,7 +51,7 @@ export default function Overview({ mockAssessments }) {
   const totalCorrect = () => {
     if (!mockAssessments?.length) return 0;
     return mockAssessments.reduce((sum, assessment) => {
-      const correctAnswers = assessment.questions.filter(
+      const correctAnswers = (assessment.questions ?? []).filter(
         (q) => q.isCorrect
       ).length;
       return sum + correctAnswers;
@@ -60,14 +60,14 @@ export default function Overview({ mockAssessments }) {
 
   const latestscore = () => {
     if (!mockAssessments?.length) return 0;
-    return mockAssessments[0].interviewscore.toFixed(1);
+    return Number(mockAssessments[0].interviewscore ?? 0).toFixed(1);
   };
 
   useEffect(() => {
     if (mockAssessments) {
-      const formattedData = mockAssessments.map((assessment) => ({
+      const formattedData = [...mockAssessments].reverse().map((assessment) => ({
         date: format(new Date(assessment.createdAt), "MMM dd HH:mm"),
-        score: assessment.interviewscore,
+        score: Number(assessment.interviewscore ?? 0),
       }));
       setChartData(formattedData);
     }
@@ -208,7 +208,7 @@ export default function Overview({ mockAssessments }) {
                       </CardTitle>
                       <CardDescription className="flex justify-between w-full text-white">
                         <div>
-                          Score: {assessment.interviewscore.toFixed(1)}%
+                          Score: {Number(assessment.interviewscore ?? 0).toFixed(1)}%
                         </div>
                         <div>
                           {format(
@@ -237,7 +237,9 @@ export default function Overview({ mockAssessments }) {
           >
             <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-black">
               <DialogHeader>
-                <DialogTitle></DialogTitle>
+                <DialogTitle className="sr-only">
+                  Mock Interview Result
+                </DialogTitle>
               </DialogHeader>
               <InterviewResult resultData={selectedInterview} hideStartNew />
             </DialogContent>

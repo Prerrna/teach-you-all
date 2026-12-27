@@ -14,10 +14,22 @@ export async function generateQuiz(formData) {
   // Use formData if passed, else fallback to last submitted InterviewForm
   let form;
   if (formData) {
-    form = formData;
+    form = {
+      type: formData.type || "technical",
+      industry: formData.industry || "",
+      project: formData.project || "",
+      experience: Number(formData.experience) || 0,
+      skills: Array.isArray(formData.skills) ? formData.skills : [],
+      numQuestions: Number(formData.numQuestions) || 10,
+    };
   } else {
+    const user = await db.user.findUnique({
+      where: { clerkUserId: userId },
+    });
+    if (!user) throw new Error("User not found");
+
     const latestForm = await db.interviewForm.findFirst({
-      where: { userId },
+      where: { userId: user.id },
       orderBy: { createdAt: "desc" },
     });
     if (!latestForm) throw new Error("No interview form found");
@@ -55,7 +67,13 @@ export async function generateQuiz(formData) {
     const response = result.response;
     const text = response.text();
     const cleanedText = text.replace(/```(?:json)?\n?/g, "").trim();
-    const quiz = JSON.parse(cleanedText);
+    const match = cleanedText.match(/\{[\s\S]*\}/);
+    if (!match) throw new Error("No JSON object found in AI response");
+    const quiz = JSON.parse(match[0]);
+
+    if (!Array.isArray(quiz.questions) || quiz.questions.length === 0) {
+      throw new Error("AI did not return valid quiz questions");
+    }
 
     return quiz.questions;
   } catch (error) {
@@ -110,7 +128,6 @@ export async function saveQuizResult(questions, answers, score) {
       const tipResult = await model.generateContent(improvementPrompt);
 
       improvementTip = tipResult.response.text().trim();
-      console.log(improvementTip);
     } catch (error) {
       console.error("Error generating improvement tip:", error);
       // Continue without improvement tip if generation fails

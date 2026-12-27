@@ -47,14 +47,10 @@ export default function CoverLetterGenerator() {
       router.push(`/ai-cover-letter/${generatedLetter.id}`);
       reset();
     }
-  }, [generatedLetter]);
+  }, [generatedLetter, router, reset]);
 
   const onSubmit = async (data) => {
-    try {
-      await generateLetterFn(data);
-    } catch (error) {
-      toast.error(error.message || "Failed to generate cover letter");
-    }
+    await generateLetterFn(data);
   };
 
   return (
@@ -63,7 +59,7 @@ export default function CoverLetterGenerator() {
         <CardHeader>
           <CardTitle>Job Details</CardTitle>
           <CardDescription>
-            Provide information about the position you're applying for
+            Provide information about the position you&apos;re applying for
           </CardDescription>
         </CardHeader>
         <CardContent>

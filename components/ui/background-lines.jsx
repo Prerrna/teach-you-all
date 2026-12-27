@@ -99,8 +99,8 @@ const SVG = ({
             ease: "linear",
             repeat: Infinity,
             repeatType: "loop",
-            delay: Math.floor(Math.random() * 10),
-            repeatDelay: Math.floor(Math.random() * 10 + 2),
+            delay: (idx * 3) % 10,
+            repeatDelay: ((idx * 7) % 10) + 2,
           }}
           key={`path-first-${idx}`} />
       ))}
@@ -119,8 +119,8 @@ const SVG = ({
             ease: "linear",
             repeat: Infinity,
             repeatType: "loop",
-            delay: Math.floor(Math.random() * 10),
-            repeatDelay: Math.floor(Math.random() * 10 + 2),
+            delay: ((idx * 5) + 1) % 10,
+            repeatDelay: ((idx * 3) % 10) + 2,
           }}
           key={`path-second-${idx}`} />
       ))}
