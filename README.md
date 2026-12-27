@@ -5,10 +5,10 @@
 </p>
 
 <p align="center">
-  <a href="https://mentr2b.vercel.app/"><img src="https://img.shields.io/badge/🌐 Live Demo-Visit-blue?style=for-the-badge"></a>
+  <a href="https://teach-you-all.vercel.app/"><img src="https://img.shields.io/badge/🌐 Live Demo-Visit-blue?style=for-the-badge"></a>
   <img src="https://img.shields.io/github/stars/Prerrna/teach-you-all?style=for-the-badge&color=yellow">
   <img src="https://img.shields.io/github/forks/Prerrna/teach-you-all?style=for-the-badge&color=green">
-  <img src="https://img.shields.io/github/license/Prerrna/teach-you-all?style=for-the-badge&color=orange">
+  <img src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js">
 </p>
 
 ---

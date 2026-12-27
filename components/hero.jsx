@@ -5,6 +5,8 @@ import Image from "next/image"
 import { useEffect, useRef } from "react"
 import { SignedIn} from "@clerk/nextjs"
 
+const hasClerkKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
 const HeroSection = () => {
  const imageRef = useRef(null);
 
@@ -42,13 +44,15 @@ const HeroSection = () => {
             </p>
         </div>
         <div className="space-x-5">
-          <SignedIn>
-            <Link href="/dashboard">
-                <Button size="lg" className="px-8 cursor-pointer">
-                    Dashboard
-                </Button>
-            </Link>
-          </SignedIn>
+          {hasClerkKey && (
+            <SignedIn>
+              <Link href="/dashboard">
+                  <Button size="lg" className="px-8 cursor-pointer">
+                      Dashboard
+                  </Button>
+              </Link>
+            </SignedIn>
+          )}
             <Link href="#features">
             <Button size="lg" className="px-8 cursor-pointer" variant="outline">
                 Demo 

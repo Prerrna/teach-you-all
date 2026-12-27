@@ -24,24 +24,20 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  return (
-<ClerkProvider>
-  <html lang="en"  suppressHydrationWarning>
-    <body
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-    >
-      {/* Background always fixed behind */}
-      <BackgroundLines className="fixed inset-0 -z-10 bg-black" />
+  const hasClerkKey = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
-      {/* Foreground content */}
-      <Navbar />
-      <Toaster richColors/>
-      <main className="min-h-screen relative z-10">
-        {children}
-      </main>
-    </body>
-  </html>
-</ClerkProvider>
-
+  const appShell = (
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <BackgroundLines className="fixed inset-0 -z-10 bg-black" />
+        <Navbar />
+        <Toaster richColors />
+        <main className="min-h-screen relative z-10">{children}</main>
+      </body>
+    </html>
   );
+
+  return hasClerkKey ? <ClerkProvider>{appShell}</ClerkProvider> : appShell;
 }
