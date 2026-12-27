@@ -22,8 +22,17 @@ import { EntryForm } from "./entry-form";
 import useFetch from "@/hooks/use-fetch";
 import { useUser } from "@clerk/nextjs";
 
+import { marked } from "marked";
 import { resumeSchema } from "@/lib/schema";
 import { entriesToMarkdown } from "@/lib/helper";
+
+function sanitizeResumeHtml(html) {
+  return html
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
+    .replace(/<(iframe|object|embed|link|meta|style)[\s\S]*?>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1=$2#$2');
+}
 
 export default function ResumeBuilder({ initialContent }) {
   const [activeTab, setActiveTab] = useState("edit");
@@ -112,31 +121,67 @@ export default function ResumeBuilder({ initialContent }) {
   };
 
   const [isGenerating, setIsGenerating] = useState(false);
- const generatePDF = async () => {
-  setIsGenerating(true);
-  try {
-    const res = await fetch("/api/resume-pdf", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ markdown: previewContent }),
-    });
+  const generatePDF = async () => {
+    const content = (previewContent || "").trim();
+    if (!content) {
+      toast.error("Please add resume content before downloading PDF");
+      return;
+    }
 
-    if (!res.ok) throw new Error("Failed to generate PDF");
+    setIsGenerating(true);
+    let container;
+    try {
+      const html2pdfModule = await import("html2pdf.js");
+      const html2pdf = html2pdfModule.default || html2pdfModule;
+      const rawHtml = marked.parse(content, { async: false });
+      const safeHtml = sanitizeResumeHtml(rawHtml || "");
 
-    const blob = await res.blob();
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "resume.pdf";
-    a.click();
-    window.URL.revokeObjectURL(url);
-  } catch (err) {
-    console.error("PDF generation error:", err);
-    toast.error("Failed to generate PDF");
-  } finally {
-    setIsGenerating(false);
-  }
-};
+      container = document.createElement("div");
+      container.style.cssText =
+        "position:fixed;left:-9999px;top:0;width:190mm;padding:12mm;background:#fff;color:#000;font-family:Arial,sans-serif;font-size:11pt;line-height:1.45;";
+      container.innerHTML = safeHtml;
+
+      container.querySelectorAll("h1").forEach((el) => {
+        el.style.cssText = "font-size:18pt;font-weight:bold;margin:0 0 8pt;";
+      });
+      container.querySelectorAll("h2").forEach((el) => {
+        el.style.cssText =
+          "font-size:13pt;font-weight:bold;margin:12pt 0 6pt;border-bottom:1px solid #000;padding-bottom:2pt;";
+      });
+      container.querySelectorAll("h3").forEach((el) => {
+        el.style.cssText = "font-size:11.5pt;font-weight:bold;margin:8pt 0 3pt;";
+      });
+      container.querySelectorAll("p, li").forEach((el) => {
+        el.style.margin = "3pt 0";
+      });
+      container.querySelectorAll("ul").forEach((el) => {
+        el.style.cssText = "padding-left:16pt;margin:4pt 0;";
+      });
+      container.querySelectorAll("a").forEach((el) => {
+        el.style.color = "#1d4ed8";
+      });
+      document.body.appendChild(container);
+
+      await html2pdf()
+        .set({
+          margin: [10, 10, 10, 10],
+          filename: "resume.pdf",
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        })
+        .from(container)
+        .save();
+    } catch (err) {
+      console.error("PDF generation error:", err);
+      toast.error("Failed to generate PDF");
+    } finally {
+      if (container && container.parentNode) {
+        container.parentNode.removeChild(container);
+      }
+      setIsGenerating(false);
+    }
+  };
 
   const onSubmit = async () => {
     try {
